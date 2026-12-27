@@ -1,13 +1,54 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lo sentimos esta web no esta disponible por ahora</title>
+    <title>IP Viewer</title>
+    <style>
+        body {
+            background: #101010;
+            color: white;
+            font-family: monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .panel {
+            background: #191919;
+            border: 1px solid #444;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        #ip {
+            font-size: 32px;
+            color: #cccccc;
+        }
+    </style>
 </head>
-<body>1>IP Grabbed!</h1>
-    <script src="gr
-    <habip.js"></script>
+<body>
+
+    <div class="panel">
+        <h1>Al parecer eres un poco estupido </h1>
+        <p>Tenemos tu direccion ip mira lo que se te viene cabron</p>
+        <div id="ip">Detectando...</div>
+    </div>
+
+    <script>
+        fetch("https://api.ipify.org?format=json")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("ip").textContent = data.ip;
+            })
+            .catch(() => {
+                document.getElementById("ip").textContent =
+                    "IP no disponible";
+            });
+    </script>
+
 </body>
 </html>
